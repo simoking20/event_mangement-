@@ -1,0 +1,30 @@
+{% extends 'base/base.html' %}
+{% block title %}Create Task{% endblock %}
+{% block content %}
+<div class="form-container">
+  <h2>Create New Task</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Title:</label>
+    <input type="text" name="title" required><br>
+
+    <label>Description:</label>
+    <textarea name="description" rows="5" required></textarea><br>
+
+    <label>Assign To:</label>
+    <select name="assigned_to" required>
+      {% for member in members %}
+        <option value="{{ member.id }}">{{ member.username }}</option>
+      {% endfor %}
+    </select><br>
+
+    <label>Deadline:</label>
+    <input type="date" name="deadline" required><br>
+
+    <label>Supporting Document (optional):</label>
+    <input type="file" name="document"><br>
+
+    <button type="submit">Create Task</button>
+  </form>
+</div>
+{% endblock %}

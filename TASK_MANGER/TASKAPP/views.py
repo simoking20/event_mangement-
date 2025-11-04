@@ -99,7 +99,7 @@ def update_task(request, pk):
         form = TaskForm(request.POST, request.FILES, instance=task)
         if form.is_valid():
             form.save()
-            return redirect(reverse('task_detail', kwargs={'pk': pk}))
+            return redirect(reverse('tasks:task_detail', kwargs={'pk': pk}))
     else:
         form = TaskForm(instance=task)
         
@@ -117,11 +117,11 @@ def delete_task(request, pk):
     
     if not is_creator_or_admin(request.user, task):
         # Redirect if user does not have permissions
-        return redirect(reverse('task_detail', kwargs={'pk': pk})) 
+        return redirect(reverse('tasks:task_detail', kwargs={'pk': pk})) 
 
     if request.method == 'POST':
         task.delete()
-        return redirect(reverse('task_list'))
+        return redirect(reverse('task:task_list'))
         
     context = {'task': task}
     # Renders the confirmation template
@@ -154,7 +154,7 @@ def create_event(request):
             event = form.save(commit=False)
             event.created_by = request.user
             event.save()
-            return redirect(reverse('event_list'))
+            return redirect(reverse('tasks:event_list'))
     else:
         form = EventForm()
         
@@ -167,13 +167,13 @@ def update_event(request, pk):
     event = get_object_or_404(Event, pk=pk)
     
     if not is_creator_or_admin(request.user, event):
-        return redirect(reverse('event_detail', kwargs={'pk': pk}))
+        return redirect(reverse('tasks:event_detail', kwargs={'pk': pk}))
 
     if request.method == 'POST':
         form = EventForm(request.POST, instance=event)
         if form.is_valid():
             form.save()
-            return redirect(reverse('event_detail', kwargs={'pk': pk}))
+            return redirect(reverse('tasks:event_detail', kwargs={'pk': pk}))
     else:
         form = EventForm(instance=event)
 
@@ -186,11 +186,11 @@ def delete_event(request, pk):
     event = get_object_or_404(Event, pk=pk)
     
     if not is_creator_or_admin(request.user, event):
-        return redirect(reverse('event_detail', kwargs={'pk': pk}))
+        return redirect(reverse('task:event_detail', kwargs={'pk': pk}))
 
     if request.method == 'POST':
         event.delete()
-        return redirect(reverse('event_list'))
+        return redirect(reverse('tasks:event_list'))
 
     context = {'event': event}
     return render(request, 'tasks/event_confirm_delete.html', context)

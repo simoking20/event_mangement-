@@ -1,6 +1,8 @@
 from django import forms
 from .models import Task, Event
+from django.contrib.auth import get_user_model
 
+User = get_user_model()
 class TaskForm(forms.ModelForm):
     """
     Form to create and update Task instances.
@@ -12,7 +14,10 @@ class TaskForm(forms.ModelForm):
         widgets = {
             'due_date': forms.DateInput(attrs={'type': 'date'}),
         }
-
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Show only regular users (not staff or superusers)
+        self.fields['assigned_to'].queryset = User.objects.filter(is_staff=False, is_superuser=False)
 
 class EventForm(forms.ModelForm):
     """
